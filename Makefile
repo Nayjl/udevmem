@@ -21,9 +21,9 @@ INCLUDEDIR= $(PREFIX)/include
 DATADIR   = $(PREFIX)/share/$(PROJECT)
 
 CC        ?= gcc
-CFLAGS    ?= -Wall
-CFLAGS    += -MMD -MP -Wextra -g -I $(HDRSDIR)
+override CFLAGS    += -O2 -Wall -Wextra
 # CFLAGS    += $(addprefix -I ,$(HDRSDIRS))
+override CPPFLAGS  += -MMD -MP -I $(HDRSDIR)
 LDFLAGS   ?=
 LDLIBS	  ?=
 
@@ -37,7 +37,7 @@ $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILDDIR)/%.o: $(SRCSDIR)/%.c | $(BUILDDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
 $(BUILDDIR):
 	@mkdir -p $@
